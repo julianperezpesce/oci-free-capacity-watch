@@ -19,7 +19,7 @@ def run():
     block = oci.core.BlockstorageClient(config, timeout=(10,45), retry_strategy=retry)
     c,ad = p["compartment_id"],p["availability_domain"]
     instances = oci.pagination.list_call_get_all_results(compute.list_instances,c).data
-    volumes = oci.pagination.list_call_get_all_results(block.list_boot_volumes,ad,c).data
+    volumes = oci.pagination.list_call_get_all_results(block.list_boot_volumes,availability_domain=ad,compartment_id=c).data
     if any(i.lifecycle_state != "TERMINATED" for i in instances) or any(v.lifecycle_state != "TERMINATED" for v in volumes):
         print("Existing resource. Stop for review.")
         return "stop"
